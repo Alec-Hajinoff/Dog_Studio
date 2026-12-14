@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 
-import blue from "./Images/Ellas_Cafe_Logo.webp";
+import blue from "./Images/Dog_Studio_Logo.svg";
 import LogoutComponent from "./LogoutComponent";
 import NavigationBar from "./NavigationBar";
 import "./Header.css";
@@ -22,8 +22,8 @@ function Header({ isAuthenticated, isLoading, onLogoutComplete }) {
               <img
                 id="logo"
                 src={blue}
-                alt="Ellas Cafe Logo"
-                title="Ellas Cafe Logo"
+                alt="Dog Studio Logo"
+                title="Dog Studio Logo"
               />
             </Link>
           </div>
