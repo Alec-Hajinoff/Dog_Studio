@@ -4,7 +4,7 @@ import "./Footer.css";
 function Footer() {
   const currentYear = new Date().getFullYear();
   const user = ["c", "o", "n", "t", "a", "c", "t"].join("");
-  const domain = ["ellas", "co.uk"].join(".");
+  const domain = ["dogstudio", "co.uk"].join(".");
   const email = `${user}@${domain}`;
 
   return (
@@ -13,8 +13,8 @@ function Footer() {
         <div className="row">
           <div className="col-12">
             <p className="footer-content mb-2">
-              &copy; Copyright 2026 - {currentYear}. Ellas, 705 Green Lanes,
-              London N21 3RS. Phone: 020 8374 4310. Email:{" "}
+              &copy; Copyright 2026 - {currentYear}. Dog Studio, 705 Green
+              Lanes, London N21 3RS. Phone: 020 8374 4310. Email:{" "}
               <a href={`mailto:${email}`}>{email}</a>
             </p>
 
