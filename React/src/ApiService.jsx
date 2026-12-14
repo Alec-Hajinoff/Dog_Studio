@@ -220,35 +220,6 @@ export const adminExists = async () => {
   }
 };
 
-// adminAddProducts() allows admins to add products to the database.
-
-export const adminAddProducts = async (product) => {
-  const body = new FormData();
-  body.append("name", product.name.trim());
-  body.append("price", product.price);
-
-  if (product.image) {
-    body.append("image", product.image);
-  }
-
-  const response = await fetch(
-    `${API_BASE_URL}/Dog_Studio/PHP/admin_add_products.php`,
-    {
-      method: "POST",
-      credentials: "include",
-      body,
-    },
-  );
-
-  const data = await response.json();
-
-  if (!response.ok || data.success !== true) {
-    throw new Error(data.message || "Product could not be added.");
-  }
-
-  return data;
-};
-
 // mainComponent() fetches products from the database for the storefront view.
 
 export const mainComponent = async () => {
@@ -287,14 +258,11 @@ export const fashnApi = async (productId, userImageFile) => {
   body.append("product_id", productId);
   body.append("image", userImageFile);
 
-  const response = await fetch(
-    `${API_BASE_URL}/Dog_Studio/PHP/fashn_api.php`,
-    {
-      method: "POST",
-      credentials: "include",
-      body,
-    },
-  );
+  const response = await fetch(`${API_BASE_URL}/Dog_Studio/PHP/fashn_api.php`, {
+    method: "POST",
+    credentials: "include",
+    body,
+  });
 
   const data = await response.json();
 
