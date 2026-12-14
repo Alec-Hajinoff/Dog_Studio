@@ -3,7 +3,7 @@ const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 export const registerUser = async (formData) => {
   try {
     const response = await fetch(
-      `${API_BASE_URL}/Bridal_Boutique/PHP/form_capture.php`,
+      `${API_BASE_URL}/Dog_Studio/PHP/form_capture.php`,
       {
         method: "POST",
         headers: {
@@ -25,7 +25,7 @@ export const registerUser = async (formData) => {
 export const loginUser = async (formData) => {
   try {
     const response = await fetch(
-      `${API_BASE_URL}/Bridal_Boutique/PHP/login_capture.php`,
+      `${API_BASE_URL}/Dog_Studio/PHP/login_capture.php`,
       {
         method: "POST",
         headers: {
@@ -47,7 +47,7 @@ export const loginUser = async (formData) => {
 export const logoutUser = async () => {
   try {
     const response = await fetch(
-      `${API_BASE_URL}/Bridal_Boutique/PHP/logout_component.php`,
+      `${API_BASE_URL}/Dog_Studio/PHP/logout_component.php`,
       {
         method: "POST",
         credentials: "include",
@@ -68,7 +68,7 @@ export const logoutUser = async () => {
 export const verifyEmail = async (token) => {
   try {
     const response = await fetch(
-      `${API_BASE_URL}/Bridal_Boutique/PHP/verify_email.php`,
+      `${API_BASE_URL}/Dog_Studio/PHP/verify_email.php`,
       {
         method: "POST",
         headers: {
@@ -92,7 +92,7 @@ export const verifyEmail = async (token) => {
 export const passwordResetLink = async (email) => {
   try {
     const response = await fetch(
-      `${API_BASE_URL}/Bridal_Boutique/PHP/password_reset_link.php`,
+      `${API_BASE_URL}/Dog_Studio/PHP/password_reset_link.php`,
       {
         method: "POST",
         headers: {
@@ -117,7 +117,7 @@ export const passwordResetLink = async (email) => {
 export const passwordResetToken = async (token) => {
   try {
     const response = await fetch(
-      `${API_BASE_URL}/Bridal_Boutique/PHP/password_reset_token.php`,
+      `${API_BASE_URL}/Dog_Studio/PHP/password_reset_token.php`,
       {
         method: "POST",
         headers: {
@@ -144,7 +144,7 @@ export const passwordResetToken = async (token) => {
 export const updatePassword = async (token, newPassword) => {
   try {
     const response = await fetch(
-      `${API_BASE_URL}/Bridal_Boutique/PHP/update_password.php`,
+      `${API_BASE_URL}/Dog_Studio/PHP/update_password.php`,
       {
         method: "POST",
         headers: {
@@ -174,7 +174,7 @@ export const updatePassword = async (token, newPassword) => {
 export const checkSession = async () => {
   try {
     const response = await fetch(
-      `${API_BASE_URL}/Bridal_Boutique/PHP/check_session.php`,
+      `${API_BASE_URL}/Dog_Studio/PHP/check_session.php`,
       {
         method: "GET",
         credentials: "include",
@@ -194,7 +194,7 @@ export const checkSession = async () => {
 export const adminExists = async () => {
   try {
     const response = await fetch(
-      `${API_BASE_URL}/Bridal_Boutique/PHP/admin_exists.php`,
+      `${API_BASE_URL}/Dog_Studio/PHP/admin_exists.php`,
       {
         method: "GET",
         credentials: "include",
@@ -232,7 +232,7 @@ export const adminAddProducts = async (product) => {
   }
 
   const response = await fetch(
-    `${API_BASE_URL}/Bridal_Boutique/PHP/admin_add_products.php`,
+    `${API_BASE_URL}/Dog_Studio/PHP/admin_add_products.php`,
     {
       method: "POST",
       credentials: "include",
@@ -254,7 +254,7 @@ export const adminAddProducts = async (product) => {
 export const mainComponent = async () => {
   try {
     const response = await fetch(
-      `${API_BASE_URL}/Bridal_Boutique/PHP/main_component.php`,
+      `${API_BASE_URL}/Dog_Studio/PHP/main_component.php`,
       {
         method: "GET",
         credentials: "include",
@@ -288,7 +288,7 @@ export const fashnApi = async (productId, userImageFile) => {
   body.append("image", userImageFile);
 
   const response = await fetch(
-    `${API_BASE_URL}/Bridal_Boutique/PHP/fashn_api.php`,
+    `${API_BASE_URL}/Dog_Studio/PHP/fashn_api.php`,
     {
       method: "POST",
       credentials: "include",
