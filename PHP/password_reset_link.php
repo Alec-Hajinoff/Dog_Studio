@@ -265,7 +265,7 @@ try {
 
             $mail->setFrom(
                 $mailUsername,
-                'Ellas Bridal Boutique'
+                'Dog Studio'
             );
 
             $mail->addAddress($email);
@@ -273,10 +273,10 @@ try {
             $mail->isHTML(false);
 
             $mail->Subject =
-                'Reset your password - Ellas Bridal Boutique';
+                'Reset your password - Dog Studio';
 
             $mail->Body =
-                "We received a request to reset your password for your Ellas Bridal Boutique account.\n\n"
+                "We received a request to reset your password for your Dog Studio account.\n\n"
                 . "Please click the link below to reset your password:\n"
                 . $resetLink . "\n\n"
                 . "This link will expire in 1 hour.\n\n"

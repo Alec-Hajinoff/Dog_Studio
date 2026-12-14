@@ -282,7 +282,7 @@ try {
 
             $mail->setFrom(
                 $mailUsername,
-                'Ellas Bridal Boutique'
+                'Dog Studio'
             );
 
             $mail->addAddress($email);
@@ -290,10 +290,10 @@ try {
             $mail->isHTML(false);
 
             $mail->Subject =
-                'Verify your email address - Ellas Bridal Boutique';
+                'Verify your email address - Dog Studio';
 
             $mail->Body =
-                "Thank you for creating an account with Ellas Bridal Boutique.\n\n"
+                "Thank you for creating an account with Dog Studio.\n\n"
                 . "Please click the link below to verify your email address:\n"
                 . $verificationLink . "\n\n"
                 . "Once verified, you will be able to sign in to your account.\n\n"
