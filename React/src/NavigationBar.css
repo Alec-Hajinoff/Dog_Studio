@@ -1,0 +1,25 @@
+.navigation-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+
+  flex-wrap: wrap;
+}
+
+.nav-bar-link {
+  color: var(--color-surface-bg);
+  text-decoration: none;
+}
+
+.nav-bar-link:hover,
+.nav-bar-link.active {
+  text-decoration: underline;
+}
+
+@media (max-width: 767.98px) {
+  .navigation-bar {
+    justify-content: flex-start;
+    row-gap: 0.5rem;
+  }
+}

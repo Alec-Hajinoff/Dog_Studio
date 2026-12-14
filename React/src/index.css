@@ -1,0 +1,259 @@
+:root {
+  /* ==========================================================================
+     1. TYPOGRAPHY
+     Palette recommendation: Cormorant Garamond headings and DM Sans interface.
+     ========================================================================== */
+  --font-family-base: "DM Sans", sans-serif;
+  --font-family-heading: "Cormorant Garamond", serif;
+
+  --font-size-xs: 0.75rem; /* 12px - Badges, captions, and small labels */
+  --font-size-sm: 0.875rem; /* 14px - Secondary text and helper text */
+  --font-size-md: 1.125rem; /* 18px - Desktop body text, as specified in wireframe */
+  --font-size-lg: 1.25rem; /* 20px - Subtitles and card titles */
+  --font-size-xl: 1.5rem; /* 24px - Section headers */
+  --font-size-2xl: 2rem; /* 32px - Metric numbers and page titles */
+
+  --font-size-h1: 4.5rem; /* 72px desktop */
+  --font-size-h2: 3rem; /* 48px */
+  --font-size-h3: 2rem; /* 32px */
+  --font-size-h4: 1.5rem; /* 24px */
+
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+
+  --line-height-tight: 1.25;
+  --line-height-base: 1.5;
+
+  /* ==========================================================================
+     2. COLOR PALETTE
+     Palette: Midnight Espresso, Greek Ivory, Aegean Burgundy, Mediterranean
+     Oak, Warm Stone, Mediterranean Olive, and Antique Brass.
+     ========================================================================== */
+
+  /* --- Primary brand and main action --- */
+  --color-primary: #702d40; /* Aegean Burgundy: primary buttons and brand accents */
+  --color-primary-shade: #582233; /* Added darker burgundy for hover and active states */
+  --color-primary-tint: #e7ddd0; /* Warm neutral tint for selected surfaces */
+
+  /* --- Supporting interface accent --- */
+  --color-complementary: #68734f; /* Mediterranean Olive */
+  --color-complementary-shade: #505b3c; /* Added darker olive for hover states */
+  --color-complementary-tint: #e8eadf; /* Added pale olive tint for info surfaces */
+
+  /* --- Neutral surfaces and borders --- */
+  --color-surface-bg: #f4ede2; /* Greek Ivory: main page background */
+  --color-surface-card: #ffffff; /* White cards, matching the featured menu wireframe */
+  --color-border: #d8cbbb; /* Palette document: interface border */
+  --color-border-input: #b7a493; /* Warm Stone */
+
+  /* --- Text colors --- */
+  --color-logo-cream: #f8ebdb; /* Creamy ivory of logo text */
+  --color-text-main: #292522; /* Palette document: interface text */
+  --color-text-muted: #625950; /* Added muted text color for readable secondary copy */
+  --color-text-inverse: #ffffff; /* White text on burgundy or espresso backgrounds */
+
+  /* --- Status indicators --- */
+  --color-success: #68734f; /* Mediterranean Olive */
+  --color-success-bg: #e8eadf; /* Pale olive status surface */
+  --color-warning: #a66d42; /* Mediterranean Oak */
+  --color-warning-bg: #f2e7dc; /* Pale oak status surface */
+  --color-danger: #702d40; /* Aegean Burgundy */
+  --color-danger-bg: #f1e5e8; /* Pale burgundy status surface */
+
+  /* Palette colors available for decorative accents. */
+  --color-header-bg: #000000; /* Black header background */
+  --color-espresso: #191817; /* Midnight Espresso */
+  --color-ivory: #f4ede2; /* Greek Ivory */
+  --color-burgundy: #702d40; /* Aegean Burgundy */
+  --color-oak: #a66d42; /* Mediterranean Oak */
+  --color-stone: #b7a493; /* Warm Stone */
+  --color-olive: #68734f; /* Mediterranean Olive */
+  --color-brass: #b69a69; /* Antique Brass */
+
+  /* ==========================================================================
+     3. BUTTON SPECIFIC VARIABLES
+     ========================================================================== */
+  --btn-bg-primary: var(--color-primary);
+  --btn-bg-primary-hover: var(--color-primary-shade);
+  --btn-text-primary: var(--color-text-inverse);
+
+  --btn-bg-secondary: var(--color-complementary);
+  --btn-bg-secondary-hover: var(--color-complementary-shade);
+  --btn-text-secondary: var(--color-text-inverse);
+
+  --btn-radius: var(--radius-pill);
+  --btn-padding-y: 0.75rem; /* 12px */
+  --btn-padding-x: 1.5rem; /* 24px */
+
+  /* ==========================================================================
+     4. TRANSITION SPEEDS AND EASING
+     ========================================================================== */
+  --easing-standard: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --transition-fast: 150ms var(--easing-standard);
+  --transition-normal: 250ms var(--easing-standard);
+  --transition-slow: 400ms var(--easing-standard);
+
+  /* ==========================================================================
+     5. Z-INDEX HIERARCHY
+     ========================================================================== */
+  --z-negative: -1;
+  --z-normal: 1;
+  --z-dropdown: 100;
+  --z-sticky: 500;
+  --z-modal-backdrop: 900;
+  --z-modal: 1000;
+  --z-toast: 1100;
+
+  /* ==========================================================================
+     6. SPACING, RADII, AND ELEVATION
+     ========================================================================== */
+  --spacing-xs: 0.25rem; /* 4px */
+  --spacing-sm: 0.5rem; /* 8px */
+  --spacing-md: 1rem; /* 16px */
+  --spacing-lg: 1.5rem; /* 24px */
+  --spacing-xl: 2.5rem; /* 40px */
+  --spacing-xxl: 4rem; /* 64px */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 9999px; /* Wireframe: pill-shaped CTA buttons */
+
+  --shadow-sm: 0 1px 2px 0 rgba(25, 24, 23, 0.05);
+  --shadow-md:
+    0 4px 6px -1px rgba(25, 24, 23, 0.1), 0 2px 4px -1px rgba(25, 24, 23, 0.06);
+  --shadow-lg:
+    0 10px 15px -3px rgba(25, 24, 23, 0.1),
+    0 4px 6px -2px rgba(25, 24, 23, 0.05);
+}
+
+/* ==========================================================================
+   GLOBAL RESETS AND BASE STYLES
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-md);
+  color: var(--color-text-main);
+  background-color: var(--color-surface-bg);
+  line-height: var(--line-height-base);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-family-heading);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-main);
+  margin-top: 0;
+}
+
+h1 {
+  font-size: var(--font-size-h1);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.05;
+}
+
+h2 {
+  font-size: var(--font-size-h2);
+}
+
+h3 {
+  font-size: var(--font-size-h3);
+}
+
+h4 {
+  font-size: var(--font-size-h4);
+}
+
+/* ==========================================================================
+   REUSABLE COMPONENT STYLES
+   ========================================================================== */
+
+/* Primary CTA button uses Aegean Burgundy with white text. */
+.btn-primary-custom {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--btn-bg-primary);
+  color: var(--btn-text-primary);
+  padding: var(--btn-padding-y) var(--btn-padding-x);
+  border-radius: var(--btn-radius);
+  border: 1px solid transparent;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.btn-primary-custom:hover {
+  background-color: var(--btn-bg-primary-hover);
+}
+
+.btn-primary-custom:active {
+  transform: translateY(1px);
+}
+
+/* Secondary button uses Mediterranean Olive for a brand-compatible alternative. */
+.btn-secondary-custom {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--btn-bg-secondary);
+  color: var(--btn-text-secondary);
+  padding: var(--btn-padding-y) var(--btn-padding-x);
+  border-radius: var(--btn-radius);
+  border: 1px solid transparent;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.btn-secondary-custom:hover {
+  background-color: var(--btn-bg-secondary-hover);
+}
+
+/* ==========================================================================
+   RESPONSIVE TYPOGRAPHY FROM WIREFRAME
+   ========================================================================== */
+
+/* Tablet H1 size specified in the wireframe. */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  h1 {
+    font-size: 3.5rem; /* 56px */
+  }
+}
+
+/* Mobile body and H1 sizes specified in the wireframe. */
+@media (max-width: 767.98px) {
+  body {
+    font-size: 1rem; /* 16px */
+  }
+
+  h1 {
+    font-size: 2.5rem; /* 40px */
+  }
+
+  h2 {
+    font-size: 2.25rem; /* Added responsive section heading size */
+  }
+
+  h3 {
+    font-size: 1.75rem; /* Added responsive subheading size */
+  }
+}

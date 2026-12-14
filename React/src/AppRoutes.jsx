@@ -1,0 +1,33 @@
+import { Routes, Route } from "react-router-dom";
+import MainRegLog from "./MainRegLog";
+import RegisteredPage from "./RegisteredPage";
+import LogoutComponent from "./LogoutComponent";
+import VerifyEmail from "./VerifyEmail";
+import PasswordReset from "./PasswordReset";
+import AdminDashboard from "./AdminDashboard";
+import ProtectedRoute from "./ProtectedRoute";
+import UserLogin from "./UserLogin";
+import UserRegistration from "./UserRegistration";
+
+export default function AppRoutes() {
+  return (
+    <Routes>
+      <Route path="/" element={<MainRegLog />} />
+      <Route path="/UserLogin" element={<UserLogin />} />
+      <Route path="/UserRegistration" element={<UserRegistration />} />
+      <Route path="/RegisteredPage" element={<RegisteredPage />} />
+      <Route path="/LogoutComponent" element={<LogoutComponent />} />
+      <Route path="/VerifyEmail" element={<VerifyEmail />} />
+      <Route path="/PasswordReset" element={<PasswordReset />} />
+
+      <Route
+        path="/AdminDashboard"
+        element={
+          <ProtectedRoute>
+            <AdminDashboard />
+          </ProtectedRoute>
+        }
+      />
+    </Routes>
+  );
+}

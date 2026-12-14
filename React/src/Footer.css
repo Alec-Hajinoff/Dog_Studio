@@ -1,0 +1,41 @@
+.footer-wrapper {
+  background-color: var(--color-header-bg);
+  color: var(--color-surface-bg);
+
+  padding: var(--spacing-md) 0;
+
+  margin-top: var(--spacing-xxl);
+
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.footer-content {
+  color: var(--color-surface-bg);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-base);
+}
+
+.footer-wrapper a {
+  color: var(--color-surface-bg);
+  text-decoration: underline;
+  transition: color var(--transition-fast);
+}
+
+.footer-wrapper a:hover {
+  color: var(--color-primary-tint);
+}
+
+.footer-builder-wrapper {
+  margin-top: 0.25rem;
+}
+
+.footer-builder-text {
+  font-size: inherit;
+  color: var(--color-surface-bg);
+}
+
+.footer-builder-link {
+  font-weight: var(--font-weight-medium);
+  text-decoration: underline;
+}
