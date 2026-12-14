@@ -188,34 +188,3 @@ export const checkSession = async () => {
     return { authenticated: false };
   }
 };
-
-// adminExists() checks if admin users exist in the database. It returns true if any users have is_deleted = 0, and false if no such users exist.
-
-export const adminExists = async () => {
-  try {
-    const response = await fetch(
-      `${API_BASE_URL}/Dog_Studio/PHP/admin_exists.php`,
-      {
-        method: "GET",
-        credentials: "include",
-      },
-    );
-
-    const data = await response.json();
-
-    if (
-      !response.ok ||
-      data.success !== true ||
-      typeof data.admin_exists !== "boolean"
-    ) {
-      throw new Error(data.message || "Admin status could not be checked.");
-    }
-
-    return data.admin_exists;
-  } catch (error) {
-    console.error("Error checking admin status:", error);
-    throw new Error(
-      error.message || "An error occurred while checking admin status.",
-    );
-  }
-};

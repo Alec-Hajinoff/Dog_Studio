@@ -1,7 +1,6 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 
-import { adminExists } from "./ApiService";
 import blue from "./Images/Ellas_Cafe_Logo.webp";
 import LogoutComponent from "./LogoutComponent";
 import NavigationBar from "./NavigationBar";
@@ -10,32 +9,9 @@ import "./Header.css";
 function Header({ isAuthenticated, isLoading, onLogoutComplete }) {
   const location = useLocation();
 
-  const [hasActiveUsers, setHasActiveUsers] = useState(true);
   const [isAuthMenuOpen, setIsAuthMenuOpen] = useState(false);
 
-  useEffect(() => {
-    let isMounted = true;
-
-    const checkAdminExists = async () => {
-      try {
-        const exists = await adminExists();
-
-        if (isMounted) {
-          setHasActiveUsers(exists);
-        }
-      } catch (error) {
-        console.error("Header could not check whether an admin exists:", error);
-      }
-    };
-
-    checkAdminExists();
-
-    return () => {
-      isMounted = false;
-    };
-  }, []);
-
-  const bothAuthButtons = !isAuthenticated && !hasActiveUsers;
+  const bothAuthButtons = !isAuthenticated;
 
   return (
     <header className="header-wrapper">
@@ -98,19 +74,17 @@ function Header({ isAuthenticated, isLoading, onLogoutComplete }) {
                         Log in
                       </Link>
 
-                      {!hasActiveUsers && (
-                        <Link
-                          to="/UserRegistration"
-                          className={`header-btn-signup ${
-                            location.pathname === "/UserRegistration"
-                              ? "active"
-                              : ""
-                          }`}
-                          onClick={() => setIsAuthMenuOpen(false)}
-                        >
-                          Sign up
-                        </Link>
-                      )}
+                      <Link
+                        to="/UserRegistration"
+                        className={`header-btn-signup ${
+                          location.pathname === "/UserRegistration"
+                            ? "active"
+                            : ""
+                        }`}
+                        onClick={() => setIsAuthMenuOpen(false)}
+                      >
+                        Sign up
+                      </Link>
                     </div>
                   </div>
                 ))}
