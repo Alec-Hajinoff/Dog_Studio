@@ -1,0 +1,228 @@
+.admin-dashboard {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background-color: #f5efe6;
+  color: #1c1917;
+}
+
+.admin-dashboard-shell {
+  flex: 1 0 auto;
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  position: relative;
+}
+
+.admin-mobile-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background-color: #efe6d8;
+  border-bottom: 1px solid #dcd0be;
+}
+
+.admin-burger-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 500;
+}
+
+.admin-burger-icon {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 16px;
+  height: 12px;
+}
+
+.admin-burger-icon span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: currentColor;
+  border-radius: 1px;
+}
+
+.admin-mobile-current {
+  font-size: 0.925rem;
+  font-weight: 600;
+  color: #1c1917;
+}
+
+.admin-sidebar {
+  width: 265px;
+  flex-shrink: 0;
+  background-color: #efe6d8;
+  border-right: 1px solid #dcd0be;
+  padding: 1.25rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0.5rem 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid #dcd0be;
+}
+
+.admin-sidebar-kicker {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6b5e4c;
+}
+
+.admin-sidebar-title {
+  margin: 0.15rem 0 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #1c1917;
+}
+
+.admin-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.admin-nav-group-label {
+  padding: 0 0.65rem;
+  margin-bottom: 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #6b5e4c;
+}
+
+.admin-nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.admin-nav-btn {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  padding: 0.55rem 0.7rem;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: #292524;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.admin-nav-btn:hover {
+  background-color: #e5d9c6;
+  color: #000000;
+}
+
+.admin-nav-btn.is-active {
+  background-color: #18181b;
+  color: #ffffff;
+  border-color: #18181b;
+}
+
+.admin-workspace {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-panel-card {
+  flex: 1 0 auto;
+  background-color: #ffffff;
+  border: 1px solid #e2d8c8;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-panel-header {
+  padding-bottom: 1rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid #eee6d8;
+}
+
+.admin-panel-eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6b5e4c;
+  margin-bottom: 0.25rem;
+}
+
+.admin-panel-title {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: #1c1917;
+}
+
+.admin-panel-subtitle {
+  margin: 0.35rem 0 0;
+  color: #57534e;
+  font-size: 0.95rem;
+}
+
+.admin-panel-empty {
+  padding: 1.25rem;
+  background-color: #faf6f0;
+  border: 1px dashed #d6c8b4;
+  border-radius: 0.5rem;
+  color: #44403c;
+}
+
+@media (max-width: 991.98px) {
+  .admin-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 1045;
+    width: 280px;
+    max-width: 85vw;
+    overflow-y: auto;
+    transform: translateX(-100%);
+    transition: transform 0.22s ease-in-out;
+    box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.18);
+  }
+
+  .admin-sidebar.is-open {
+    transform: translateX(0);
+  }
+
+  .admin-sidebar-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1040;
+    background-color: rgba(0, 0, 0, 0.45);
+  }
+
+  .admin-workspace {
+    padding: 1rem;
+  }
+}
