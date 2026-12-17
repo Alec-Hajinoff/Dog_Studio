@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import "./AdminDashboard.css";
+import OpeningHours from "./OpeningHours";
 
 const ADMIN_NAV_GROUPS = [
   {
@@ -116,6 +117,7 @@ function AdminDashboard() {
   const renderActiveFeature = () => {
     switch (activeTab.id) {
       case "hours":
+        return <OpeningHours />;
 
       case "board":
       case "appointments":

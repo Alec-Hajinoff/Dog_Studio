@@ -188,3 +188,27 @@ export const checkSession = async () => {
     return { authenticated: false };
   }
 };
+
+// openingHours() receives open/close hours and slot capacities to generate booking slots.
+
+export const openingHours = async (payload) => {
+  try {
+    const response = await fetch(
+      `${API_BASE_URL}/Dog_Studio/PHP/opening_hours.php`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        credentials: "include",
+        body: JSON.stringify(payload),
+      },
+    );
+
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    console.error("Error saving opening hours:", error);
+    throw new Error("An error occurred while saving opening hours.");
+  }
+};

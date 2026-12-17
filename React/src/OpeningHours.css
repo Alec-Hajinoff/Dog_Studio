@@ -1,0 +1,24 @@
+.opening-hours-table th.oh-col-day {
+  width: 22%;
+}
+
+.opening-hours-table th.oh-col-time {
+  width: 26%;
+}
+
+.opening-hours-table th.oh-col-status {
+  width: 26%;
+}
+
+.opening-hours-status-cell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.opening-hours-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
