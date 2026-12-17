@@ -151,9 +151,9 @@ function OpeningHours() {
       )}
 
       <form onSubmit={handleSubmit} noValidate>
-        <div className="row g-3 mb-4">
+        <div className="row g-3 opening-hours-caps-row">
           <div className="col-md-6">
-            <label htmlFor="dropOffCapInput" className="form-label fw-semibold">
+            <label htmlFor="dropOffCapInput" className="opening-hours-label">
               Max drop-offs accepted per 30-minute slot
             </label>
             <input
@@ -168,17 +168,14 @@ function OpeningHours() {
               onChange={(e) => setDropOffCap(e.target.value)}
               required
             />
-            <div className="form-text">
+            <div className="opening-hours-help">
               Maximum dogs checked in at the studio within a single 30-minute
               window.
             </div>
           </div>
 
           <div className="col-md-6">
-            <label
-              htmlFor="collectionCapInput"
-              className="form-label fw-semibold"
-            >
+            <label htmlFor="collectionCapInput" className="opening-hours-label">
               Max collections per 30-minute slot
             </label>
             <input
@@ -193,21 +190,21 @@ function OpeningHours() {
               onChange={(e) => setCollectionCap(e.target.value)}
               required
             />
-            <div className="form-text">
+            <div className="opening-hours-help">
               Maximum dog pickups or collection runs handled within a single
               30-minute window.
             </div>
           </div>
         </div>
 
-        <div className="table-responsive mb-4">
-          <table className="table table-bordered align-middle mb-0">
+        <div className="table-responsive opening-hours-table-wrap">
+          <table className="table table-bordered align-middle mb-0 opening-hours-table">
             <thead className="table-light">
               <tr>
-                <th style={{ width: "22%" }}>Day</th>
-                <th style={{ width: "26%" }}>Opening time</th>
-                <th style={{ width: "26%" }}>Closing time</th>
-                <th style={{ width: "26%" }}>Status / Action</th>
+                <th className="oh-col-day">Day</th>
+                <th className="oh-col-time">Opening time</th>
+                <th className="oh-col-time">Closing time</th>
+                <th className="oh-col-status">Status / Action</th>
               </tr>
             </thead>
             <tbody>
@@ -218,7 +215,7 @@ function OpeningHours() {
 
                 return (
                   <tr key={day.day_of_week}>
-                    <td className="fw-semibold">{day.label}</td>
+                    <td className="opening-hours-day-name">{day.label}</td>
                     <td>
                       <input
                         type="time"
@@ -250,7 +247,7 @@ function OpeningHours() {
                       />
                     </td>
                     <td>
-                      <div className="d-flex align-items-center justify-content-between gap-2">
+                      <div className="opening-hours-status-cell">
                         {isOpen ? (
                           <span className="badge text-bg-success">Open</span>
                         ) : isPartial ? (
@@ -281,7 +278,7 @@ function OpeningHours() {
           </table>
         </div>
 
-        <div className="d-flex flex-wrap gap-2">
+        <div className="opening-hours-actions">
           <button type="submit" className="btn btn-dark" disabled={submitting}>
             {submitting ? "Saving & Generating Slots..." : "Save Opening Hours"}
           </button>

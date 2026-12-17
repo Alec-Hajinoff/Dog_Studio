@@ -1,3 +1,23 @@
+.opening-hours-caps-row {
+  margin-bottom: 1.5rem;
+}
+
+.opening-hours-label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.375rem;
+}
+
+.opening-hours-help {
+  margin-top: 0.375rem;
+  font-size: 0.875rem;
+  color: #57534e;
+}
+
+.opening-hours-table-wrap {
+  margin-bottom: 1.5rem;
+}
+
 .opening-hours-table th.oh-col-day {
   width: 22%;
 }
@@ -8,6 +28,10 @@
 
 .opening-hours-table th.oh-col-status {
   width: 26%;
+}
+
+.opening-hours-day-name {
+  font-weight: 600;
 }
 
 .opening-hours-status-cell {
