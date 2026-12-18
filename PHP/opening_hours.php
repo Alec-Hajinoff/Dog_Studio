@@ -128,7 +128,7 @@ foreach ($daysInput as $day) {
     $closeTime = null;
 
     if ($hasOpen && $hasClose) {
-        $openDt = DateTimeImmutable::createFromFormat('H:i', (string) $openRaw)
+        $openDt = DateTimeImmutable::createFromFormat('H:i', (string) $openRaw) // Create an object from the provided time string in 'H:i' format.
             ?: DateTimeImmutable::createFromFormat('H:i:s', (string) $openRaw);
         $closeDt = DateTimeImmutable::createFromFormat('H:i', (string) $closeRaw)
             ?: DateTimeImmutable::createFromFormat('H:i:s', (string) $closeRaw);
@@ -149,7 +149,7 @@ foreach ($daysInput as $day) {
         $closeTime = $closeDt->format('H:i:s');
     }
 
-    $normalizedDays[$dayKey] = [
+    $normalizedDays[$dayKey] = [ // Holds an array of opening and closing times per day.
         'open_time'  => $openTime,
         'close_time' => $closeTime,
     ];
@@ -167,7 +167,7 @@ try {
         ]
     );
 
-    $nowStr = (new DateTimeImmutable('now'))->format('Y-m-d H:i:s');
+    $nowStr = (new DateTimeImmutable('now'))->format('Y-m-d H:i:s'); // Gets the current date and time.
 
     $pdo->beginTransaction();
 
