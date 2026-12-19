@@ -177,12 +177,6 @@ try {
         ) VALUES (
             :day_of_week, :open_time, :close_time, :drop_off_cap, :collection_cap, :created_at, :updated_at
         )
-        ON DUPLICATE KEY UPDATE
-            open_time = VALUES(open_time),
-            close_time = VALUES(close_time),
-            drop_off_cap = VALUES(drop_off_cap),
-            collection_cap = VALUES(collection_cap),
-            updated_at = VALUES(updated_at)
     ';
     $hoursStmt = $pdo->prepare($upsertHoursSql);
 
