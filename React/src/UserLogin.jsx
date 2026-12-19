@@ -71,8 +71,19 @@ function UserLogin() {
 
     try {
       const data = await loginUser(formData);
+
       if (data.status === "success") {
-        navigate("/AdminDashboard");
+        if (data.role === "admin") {
+          navigate("/AdminDashboard");
+        } else if (data.role === "customer") {
+          navigate("/CustomerDashboard");
+        } else {
+          setErrorMessage(
+            "Your account role could not be recognized. Please contact support.",
+          );
+          clearErrorMessageAfterDelay();
+          setFormData((prev) => ({ ...prev, password: "" }));
+        }
       } else if (data.status === "unverified") {
         setUnverifiedMessage(data.message);
         clearUnverifiedMessageAfterDelay();
@@ -183,6 +194,7 @@ function UserLogin() {
                   {errorMessage}
                 </div>
               )}
+
               {resetMessage && (
                 <div
                   id="reset-message"
@@ -192,6 +204,7 @@ function UserLogin() {
                   {resetMessage}
                 </div>
               )}
+
               <button type="submit" className="btn-auth-submit" id="loginBtn">
                 Login
                 <span
@@ -202,6 +215,7 @@ function UserLogin() {
                   style={{ display: loading ? "inline-block" : "none" }}
                 ></span>
               </button>
+
               <div className="forgot-password-link-container">
                 <button
                   type="button"
