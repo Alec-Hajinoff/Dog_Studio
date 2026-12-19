@@ -65,8 +65,17 @@ if (! is_array($input)) {
     exit;
 }
 
-$dropOffCap    = filter_var($input['drop_off_cap'] ?? null, FILTER_VALIDATE_INT);
-$collectionCap = filter_var($input['collection_cap'] ?? null, FILTER_VALIDATE_INT);
+if (! array_key_exists('drop_off_cap', $input) || ! array_key_exists('collection_cap', $input)) {
+    http_response_code(422);
+    echo json_encode([
+        'success' => false,
+        'message' => 'Drop-off and collection capacities are required.',
+    ]);
+    exit;
+}
+
+$dropOffCap    = filter_var($input['drop_off_cap'], FILTER_VALIDATE_INT);
+$collectionCap = filter_var($input['collection_cap'], FILTER_VALIDATE_INT);
 $daysInput     = $input['days'] ?? null;
 
 if ($dropOffCap === false || $dropOffCap < 1 || $collectionCap === false || $collectionCap < 1) {
@@ -95,6 +104,8 @@ if (! is_array($daysInput) || count($daysInput) !== 7) {
 }
 
 $normalizedDays = [];
+$openDaysCount  = 0;
+
 foreach ($daysInput as $day) {
     if (! is_array($day)) {
         http_response_code(422);
@@ -112,8 +123,8 @@ foreach ($daysInput as $day) {
     $openRaw  = $day['open_time'] ?? null;
     $closeRaw = $day['close_time'] ?? null;
 
-    $hasOpen  = $openRaw !== null && $openRaw !== '';
-    $hasClose = $closeRaw !== null && $closeRaw !== '';
+    $hasOpen  = $openRaw !== null && trim((string) $openRaw) !== '';
+    $hasClose = $closeRaw !== null && trim((string) $closeRaw) !== '';
 
     if ($hasOpen !== $hasClose) {
         http_response_code(422);
@@ -128,10 +139,10 @@ foreach ($daysInput as $day) {
     $closeTime = null;
 
     if ($hasOpen && $hasClose) {
-        $openDt = DateTimeImmutable::createFromFormat('H:i', (string) $openRaw) // Create an object from the provided time string in 'H:i' format.
-            ?: DateTimeImmutable::createFromFormat('H:i:s', (string) $openRaw);
-        $closeDt = DateTimeImmutable::createFromFormat('H:i', (string) $closeRaw)
-            ?: DateTimeImmutable::createFromFormat('H:i:s', (string) $closeRaw);
+        $openDt = DateTimeImmutable::createFromFormat('H:i', trim((string) $openRaw)) // Create an object from the provided time string in 'H:i' format.
+            ?: DateTimeImmutable::createFromFormat('H:i:s', trim((string) $openRaw));
+        $closeDt = DateTimeImmutable::createFromFormat('H:i', trim((string) $closeRaw))
+            ?: DateTimeImmutable::createFromFormat('H:i:s', trim((string) $closeRaw));
 
         if (! $openDt || ! $closeDt) {
             http_response_code(422);
@@ -147,12 +158,22 @@ foreach ($daysInput as $day) {
 
         $openTime  = $openDt->format('H:i:s');
         $closeTime = $closeDt->format('H:i:s');
+        $openDaysCount++;
     }
 
     $normalizedDays[$dayKey] = [ // Holds an array of opening and closing times per day.
         'open_time'  => $openTime,
         'close_time' => $closeTime,
     ];
+}
+
+if ($openDaysCount < 1) {
+    http_response_code(422);
+    echo json_encode([
+        'success' => false,
+        'message' => 'At least one working day with opening and closing times is required.',
+    ]);
+    exit;
 }
 
 try {

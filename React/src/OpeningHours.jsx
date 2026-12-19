@@ -73,6 +73,8 @@ function OpeningHours() {
       return;
     }
 
+    let openDaysCount = 0;
+
     for (const day of days) {
       const hasOpen = Boolean(day.open_time);
       const hasClose = Boolean(day.close_time);
@@ -85,13 +87,25 @@ function OpeningHours() {
         return;
       }
 
-      if (hasOpen && hasClose && day.close_time <= day.open_time) {
-        setFeedback({
-          type: "danger",
-          message: `${day.label} closing time must be later than opening time.`,
-        });
-        return;
+      if (hasOpen && hasClose) {
+        if (day.close_time <= day.open_time) {
+          setFeedback({
+            type: "danger",
+            message: `${day.label} closing time must be later than opening time.`,
+          });
+          return;
+        }
+        openDaysCount += 1;
       }
+    }
+
+    if (openDaysCount < 1) {
+      setFeedback({
+        type: "danger",
+        message:
+          "Please enter opening and closing times for at least one working day.",
+      });
+      return;
     }
 
     const payload = {
@@ -139,8 +153,9 @@ function OpeningHours() {
         <span className="admin-panel-eyebrow">Studio Setup</span>
         <h1 className="admin-panel-title">Opening Hours &amp; Slot Capacity</h1>
         <p className="admin-panel-subtitle">
-          Set opening and closing times to generate 30-minute handover slots.
-          Any day missing an open or close time is treated as closed.
+          Set opening and closing times to generate 30-minute handover slots. At
+          least one working day is required; any day missing both times is
+          treated as closed.
         </p>
       </div>
 
