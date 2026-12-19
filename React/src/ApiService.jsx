@@ -212,3 +212,27 @@ export const openingHours = async (payload) => {
     throw new Error("An error occurred while saving opening hours.");
   }
 };
+
+// servicesManager() posts studio services entered by the admins to the backend.
+
+export const servicesManager = async (payload) => {
+  try {
+    const response = await fetch(
+      `${API_BASE_URL}/Dog_Studio/PHP/services_manager.php`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        credentials: "include",
+        body: JSON.stringify(payload),
+      },
+    );
+
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    console.error("Error saving service:", error);
+    throw new Error("An error occurred while saving the service.");
+  }
+};
