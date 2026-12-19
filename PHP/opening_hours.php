@@ -171,14 +171,24 @@ try {
 
     $pdo->beginTransaction();
 
-    $upsertHoursSql = '
+    $pdo->exec('DELETE FROM opening_hours');
+
+    $deleteUnbookedSlotsStmt = $pdo->prepare('
+        DELETE FROM booking_slots
+        WHERE drop_off_booked = 0
+          AND collection_booked = 0
+    ');
+    $deleteUnbookedSlotsStmt->execute();
+    $slotsDeleted = $deleteUnbookedSlotsStmt->rowCount();
+
+    $insertHoursSql = '
         INSERT INTO opening_hours (
             day_of_week, open_time, close_time, drop_off_cap, collection_cap, created_at, updated_at
         ) VALUES (
             :day_of_week, :open_time, :close_time, :drop_off_cap, :collection_cap, :created_at, :updated_at
         )
     ';
-    $hoursStmt = $pdo->prepare($upsertHoursSql);
+    $hoursStmt = $pdo->prepare($insertHoursSql);
 
     foreach ($normalizedDays as $dayKey => $times) {
         $hoursStmt->execute([
@@ -197,7 +207,7 @@ try {
     $interval  = new DateInterval('PT30M');
 
     $insertSlotSql = '
-        INSERT INTO booking_slots (
+        INSERT IGNORE INTO booking_slots (
             slot_date, start_time, end_time, drop_off_cap, collection_cap,
             drop_off_booked, collection_booked, created_at, updated_at
         ) VALUES (
@@ -239,8 +249,8 @@ try {
                 ':updated_at'     => $nowStr,
             ]);
 
-            $slotsCreated++;
-            $slotStart = $slotEnd;
+            $slotsCreated += $slotStmt->rowCount();
+            $slotStart     = $slotEnd;
         }
     }
 
@@ -251,6 +261,7 @@ try {
         'message'       => 'Opening hours saved and 30-minute booking slots generated.',
         'window_start'  => $startDate->format('Y-m-d'),
         'window_end'    => $endDate->format('Y-m-d'),
+        'slots_deleted' => $slotsDeleted,
         'slots_created' => $slotsCreated,
     ]);
 } catch (PDOException $e) {
