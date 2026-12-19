@@ -179,7 +179,6 @@ try {
           AND collection_booked = 0
     ');
     $deleteUnbookedSlotsStmt->execute();
-    $slotsDeleted = $deleteUnbookedSlotsStmt->rowCount();
 
     $insertHoursSql = '
         INSERT INTO opening_hours (
@@ -261,7 +260,7 @@ try {
         'message'       => 'Opening hours saved and 30-minute booking slots generated.',
         'window_start'  => $startDate->format('Y-m-d'),
         'window_end'    => $endDate->format('Y-m-d'),
-        'slots_deleted' => $slotsDeleted,
+
         'slots_created' => $slotsCreated,
     ]);
 } catch (PDOException $e) {
