@@ -9,6 +9,8 @@ import ProtectedRoute from "./ProtectedRoute";
 import UserLogin from "./UserLogin";
 import UserRegistration from "./UserRegistration";
 
+import CustomerDashboard from "./CustomerDashboard";
+
 export default function AppRoutes() {
   return (
     <Routes>
@@ -19,6 +21,15 @@ export default function AppRoutes() {
       <Route path="/LogoutComponent" element={<LogoutComponent />} />
       <Route path="/VerifyEmail" element={<VerifyEmail />} />
       <Route path="/PasswordReset" element={<PasswordReset />} />
+
+      <Route
+        path="/CustomerDashboard"
+        element={
+          <ProtectedRoute>
+            <CustomerDashboard />
+          </ProtectedRoute>
+        }
+      />
 
       <Route
         path="/AdminDashboard"
