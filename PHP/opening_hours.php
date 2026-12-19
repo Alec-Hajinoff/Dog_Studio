@@ -197,7 +197,7 @@ try {
     $interval  = new DateInterval('PT30M');
 
     $insertSlotSql = '
-        INSERT IGNORE INTO booking_slots (
+        INSERT INTO booking_slots (
             slot_date, start_time, end_time, drop_off_cap, collection_cap,
             drop_off_booked, collection_booked, created_at, updated_at
         ) VALUES (
@@ -206,25 +206,6 @@ try {
         )
     ';
     $slotStmt = $pdo->prepare($insertSlotSql);
-
-    // Optional: update caps on existing unbooked slots in the window
-    $updateUnbookedCapsSql = '
-        UPDATE booking_slots
-        SET drop_off_cap = :drop_off_cap,
-            collection_cap = :collection_cap,
-            updated_at = :updated_at
-        WHERE slot_date BETWEEN :start_date AND :end_date
-          AND drop_off_booked = 0
-          AND collection_booked = 0
-    ';
-    $updateCapsStmt = $pdo->prepare($updateUnbookedCapsSql);
-    $updateCapsStmt->execute([
-        ':drop_off_cap'   => $dropOffCap,
-        ':collection_cap' => $collectionCap,
-        ':updated_at'     => $nowStr,
-        ':start_date'     => $startDate->format('Y-m-d'),
-        ':end_date'       => $endDate->format('Y-m-d'),
-    ]);
 
     $slotsCreated = 0;
 
@@ -258,8 +239,8 @@ try {
                 ':updated_at'     => $nowStr,
             ]);
 
-            $slotsCreated += $slotStmt->rowCount();
-            $slotStart     = $slotEnd;
+            $slotsCreated++;
+            $slotStart = $slotEnd;
         }
     }
 
