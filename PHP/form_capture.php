@@ -81,7 +81,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
 }
 
 try {
-
     $conn = new PDO(
         "mysql:host=$dbHost;dbname=$dbName;charset=utf8mb4",
         $dbUser,
@@ -97,46 +96,8 @@ try {
         PDO::ATTR_EMULATE_PREPARES,
         false
     );
-
 } catch (PDOException $e) {
-
     die('Connection failed: ' . $e->getMessage());
-}
-
-try {
-
-    $userExistsSql = "
-        SELECT id
-        FROM users
-        LIMIT 1
-    ";
-
-    $userExistsStmt = $conn->prepare($userExistsSql);
-    $userExistsStmt->execute();
-
-    if ($userExistsStmt->fetch(PDO::FETCH_ASSOC)) {
-
-        echo json_encode([
-            'success' => false,
-            'message' => 'Registration has been disabled.',
-        ]);
-
-        exit;
-    }
-
-} catch (Exception $e) {
-
-    error_log(
-        'User existence check failed: ' .
-        $e->getMessage()
-    );
-
-    echo json_encode([
-        'success' => false,
-        'message' => 'Unable to verify registration status.',
-    ]);
-
-    exit;
 }
 
 $input = json_decode(
@@ -145,7 +106,6 @@ $input = json_decode(
 );
 
 if ($input === null) {
-
     echo json_encode([
         'success' => false,
         'message' => 'Invalid JSON input',
@@ -162,7 +122,6 @@ $email = filter_var(
 $password = $input['password'] ?? null;
 
 if (! filter_var($email, FILTER_VALIDATE_EMAIL)) {
-
     echo json_encode([
         'success' => false,
         'message' => 'Invalid email format',
@@ -172,7 +131,6 @@ if (! filter_var($email, FILTER_VALIDATE_EMAIL)) {
 }
 
 if (! $email || ! $password) {
-
     echo json_encode([
         'success' => false,
         'message' => 'Missing required fields',
@@ -186,13 +144,10 @@ try {
     $checkSql = 'SELECT id FROM users WHERE email = :email LIMIT 1';
 
     $checkStmt = $conn->prepare($checkSql);
-
     $checkStmt->bindParam(':email', $email);
-
     $checkStmt->execute();
 
     if ($checkStmt->rowCount() > 0) {
-
         echo json_encode([
             'success' => false,
             'message' => 'We couldn’t use this email. Please try a different one.',
@@ -200,9 +155,7 @@ try {
 
         exit;
     }
-
 } catch (Exception $e) {
-
     echo json_encode([
         'success' => false,
         'message' => 'Database error during email verification',
@@ -212,7 +165,6 @@ try {
 }
 
 try {
-
     $conn->beginTransaction();
 
     $hashedPassword = password_hash(
@@ -238,7 +190,7 @@ try {
         )
         VALUES
         (
-            2,
+            3,
             :email,
             :password,
             :token,
@@ -252,7 +204,6 @@ try {
     $stmt = $conn->prepare($sql);
 
     if ($stmt) {
-
         $stmt->bindParam(':email', $email);
         $stmt->bindParam(':password', $hashedPassword);
         $stmt->bindParam(':token', $verificationToken);
@@ -268,7 +219,6 @@ try {
         $mail = new PHPMailer(true);
 
         try {
-
             $mail->SMTPDebug = SMTP::DEBUG_OFF;
 
             $mail->isSMTP();
@@ -306,9 +256,7 @@ try {
             echo json_encode([
                 'success' => true,
             ]);
-
         } catch (Exception $e) {
-
             $conn->rollBack();
 
             error_log(
@@ -321,16 +269,12 @@ try {
                 'message' => 'Registration completed but failed to send verification email. Please contact support.',
             ]);
         }
-
     } else {
-
         throw new Exception(
             'Database error preparing statement'
         );
     }
-
 } catch (Exception $e) {
-
     if ($conn->inTransaction()) {
         $conn->rollBack();
     }
@@ -344,8 +288,6 @@ try {
         'success' => false,
         'message' => 'Registration failed. Please try again.',
     ]);
-
 } finally {
-
     $conn = null;
 }
