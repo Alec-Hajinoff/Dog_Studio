@@ -19,10 +19,12 @@ function AppContent() {
 
     try {
       const result = await checkSession();
+
       setIsAuthenticated(result.authenticated);
       setUserRole(result.role || null);
     } catch (error) {
       console.error("Session check failed:", error);
+
       setIsAuthenticated(false);
       setUserRole(null);
     } finally {
@@ -39,6 +41,7 @@ function AppContent() {
       <Header
         isAuthenticated={isAuthenticated}
         isLoading={isLoading}
+        userRole={userRole}
         onLogoutComplete={verifySession}
       />
 

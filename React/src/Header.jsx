@@ -6,7 +6,7 @@ import LogoutComponent from "./LogoutComponent";
 import NavigationBar from "./NavigationBar";
 import "./Header.css";
 
-function Header({ isAuthenticated, isLoading, onLogoutComplete }) {
+function Header({ isAuthenticated, isLoading, userRole, onLogoutComplete }) {
   const location = useLocation();
 
   const [isAuthMenuOpen, setIsAuthMenuOpen] = useState(false);
@@ -29,7 +29,10 @@ function Header({ isAuthenticated, isLoading, onLogoutComplete }) {
           </div>
 
           <div className="col-12 col-md-6 mb-3 mb-md-0 order-3 order-md-2">
-            <NavigationBar isAuthenticated={isAuthenticated} />
+            <NavigationBar
+              isAuthenticated={isAuthenticated}
+              userRole={userRole}
+            />
           </div>
 
           <div className="col-4 col-md-3 order-2 order-md-3">
@@ -57,6 +60,7 @@ function Header({ isAuthenticated, isLoading, onLogoutComplete }) {
                         <span className="icon-bar"></span>
                       </button>
                     )}
+
                     <div
                       className={`header-auth-links ${
                         bothAuthButtons && !isAuthMenuOpen
