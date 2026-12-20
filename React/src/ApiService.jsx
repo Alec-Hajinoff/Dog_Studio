@@ -236,3 +236,30 @@ export const servicesManager = async (payload) => {
     throw new Error("An error occurred while saving the service.");
   }
 };
+
+// getTemperamentTags() fetches temperament tags from the database for the dog profile form.
+
+export const getTemperamentTags = async () => {
+  try {
+    const response = await fetch(
+      `${API_BASE_URL}/Dog_Studio/PHP/get_temperament_tags.php`,
+      {
+        method: "GET",
+        credentials: "include",
+      },
+    );
+
+    const data = await response.json();
+
+    if (!response.ok || data.status !== "success") {
+      throw new Error(data.message || "Unable to load temperament tags.");
+    }
+
+    return data;
+  } catch (error) {
+    console.error("Error fetching temperament tags:", error);
+    throw new Error(
+      error.message || "An error occurred while loading temperament tags.",
+    );
+  }
+};

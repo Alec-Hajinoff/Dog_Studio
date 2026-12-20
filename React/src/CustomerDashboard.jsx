@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import "./CustomerDashboard.css";
+import DogProfileManager from "./DogProfileManager";
 
 const CUSTOMER_TABS = [
   {
@@ -10,8 +11,8 @@ const CUSTOMER_TABS = [
   },
   {
     id: "tab-2",
-    label: "Tab 2",
-    description: "Placeholder content for the second customer section.",
+    label: "Dog Profiles",
+    description: "Create a profile for a dog in your household.",
   },
 ];
 
@@ -125,7 +126,11 @@ function CustomerDashboard() {
         </aside>
 
         <main className="customer-workspace" aria-live="polite">
-          <CustomerFeaturePlaceholder tab={activeTab} />
+          {activeTab.id === "tab-2" ? (
+            <DogProfileManager />
+          ) : (
+            <CustomerFeaturePlaceholder tab={activeTab} />
+          )}
         </main>
       </div>
     </div>
