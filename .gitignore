@@ -21,3 +21,7 @@ Thumbs.db
 .vscode/settings.json
 
 PHP/error_log.txt
+
+/uploads/dog_images/
+
+/uploads/vaccination_files/
