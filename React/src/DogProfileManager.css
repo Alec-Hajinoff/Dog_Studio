@@ -81,8 +81,113 @@
   font-size: var(--font-size-sm);
 }
 
+.dog-profile-definitions-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  min-height: 2.75rem;
+  margin-top: var(--spacing-md);
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--color-complementary);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-card);
+  color: var(--color-complementary-shade);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.dog-profile-definitions-toggle::after {
+  content: "⌄";
+  display: inline-block;
+  font-size: 1.1em;
+  line-height: 1;
+  transition: transform var(--transition-fast);
+}
+
+.dog-profile-definitions-toggle[aria-expanded="true"] {
+  border-color: var(--color-complementary-shade);
+  background-color: var(--color-complementary);
+  color: var(--color-text-inverse);
+}
+
+.dog-profile-definitions-toggle[aria-expanded="true"]::after {
+  transform: rotate(180deg);
+}
+
+.dog-profile-definitions-toggle:hover {
+  border-color: var(--color-complementary-shade);
+  background-color: var(--color-complementary-tint);
+  color: var(--color-complementary-shade);
+  box-shadow: var(--shadow-md);
+}
+
+.dog-profile-definitions-toggle[aria-expanded="true"]:hover {
+  background-color: var(--color-complementary-shade);
+  color: var(--color-text-inverse);
+}
+
+.dog-profile-definitions-toggle:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.dog-profile-definitions-toggle:active {
+  transform: translateY(1px);
+}
+
+.dog-profile-tag-definitions {
+  display: grid;
+  gap: var(--spacing-sm);
+  margin: var(--spacing-md) 0 0;
+  padding: var(--spacing-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-bg);
+}
+
+.dog-profile-tag-definition {
+  display: grid;
+  grid-template-columns: minmax(7rem, 0.3fr) minmax(0, 1fr);
+  gap: var(--spacing-md);
+  align-items: start;
+  padding: var(--spacing-sm) 0;
+}
+
+.dog-profile-tag-definition + .dog-profile-tag-definition {
+  border-top: 1px solid var(--color-border);
+}
+
+.dog-profile-tag-definition dt {
+  color: var(--color-text-main);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+}
+
+.dog-profile-tag-definition dd {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-base);
+}
+
 @media (max-width: 767.98px) {
   .dog-profile-form-grid {
     grid-template-columns: 1fr;
+  }
+
+  .dog-profile-tag-definition {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-xs);
   }
 }

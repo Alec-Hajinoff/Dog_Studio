@@ -7,6 +7,8 @@ function DogProfileManager() {
   const [isLoadingTags, setIsLoadingTags] = useState(true);
   const [tagError, setTagError] = useState("");
 
+  const [showTagDefinitions, setShowTagDefinitions] = useState(false);
+
   useEffect(() => {
     let isCurrent = true;
 
@@ -94,13 +96,46 @@ function DogProfileManager() {
           )}
 
           {!isLoadingTags && !tagError && temperamentTags.length > 0 && (
-            <div className="dog-profile-tag-list" aria-label="Temperament tags">
-              {temperamentTags.map((tag) => (
-                <span className="dog-profile-tag" key={tag.id}>
-                  {tag.label}
-                </span>
-              ))}
-            </div>
+            <>
+              <div
+                className="dog-profile-tag-list"
+                aria-label="Temperament tags"
+              >
+                {temperamentTags.map((tag) => (
+                  <span className="dog-profile-tag" key={tag.id}>
+                    {tag.label}
+                  </span>
+                ))}
+              </div>
+
+              <button
+                type="button"
+                className="dog-profile-definitions-toggle"
+                aria-expanded={showTagDefinitions}
+                aria-controls="dog-profile-tag-definitions"
+                onClick={() => setShowTagDefinitions((previous) => !previous)}
+              >
+                {showTagDefinitions
+                  ? "Hide all tag definitions"
+                  : "Show all tag definitions"}
+              </button>
+
+              {showTagDefinitions && (
+                <dl
+                  id="dog-profile-tag-definitions"
+                  className="dog-profile-tag-definitions"
+                >
+                  {temperamentTags.map((tag) => (
+                    <div className="dog-profile-tag-definition" key={tag.id}>
+                      <dt>{tag.label}</dt>
+                      <dd>
+                        {tag.description || "No description is available."}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+            </>
           )}
         </fieldset>
       </form>
