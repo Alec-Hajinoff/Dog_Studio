@@ -263,3 +263,31 @@ export const getTemperamentTags = async () => {
     );
   }
 };
+
+// dogProfileManagerPost() submits dog details to the backend creating a dog profile.
+
+export const dogProfileManagerPost = async (formData) => {
+  try {
+    const response = await fetch(
+      `${API_BASE_URL}/Dog_Studio/PHP/dog_profile_manager_post.php`,
+      {
+        method: "POST",
+        credentials: "include",
+        body: formData,
+      },
+    );
+
+    const data = await response.json();
+
+    if (!response.ok || data.status !== "success") {
+      throw new Error(data.message || "Unable to create the dog profile.");
+    }
+
+    return data;
+  } catch (error) {
+    console.error("Error creating dog profile:", error);
+    throw new Error(
+      error.message || "An error occurred while creating the dog profile.",
+    );
+  }
+};
