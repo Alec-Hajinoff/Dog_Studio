@@ -25,19 +25,24 @@ function DogProfileManager() {
     async function loadTemperamentTags() {
       try {
         const data = await getTemperamentTags();
+
         if (isCurrent) {
           setTemperamentTags(data.tags || []);
           setTagError("");
         }
       } catch (error) {
-        if (isCurrent)
+        if (isCurrent) {
           setTagError(error.message || "Unable to load temperament tags.");
+        }
       } finally {
-        if (isCurrent) setIsLoadingTags(false);
+        if (isCurrent) {
+          setIsLoadingTags(false);
+        }
       }
     }
 
     loadTemperamentTags();
+
     return () => {
       isCurrent = false;
     };
@@ -52,10 +57,12 @@ function DogProfileManager() {
   }
 
   function toggleTag(tagId) {
+    const normalizedId = String(tagId);
+
     setSelectedTagIds((previous) =>
-      previous.includes(String(tagId))
-        ? previous.filter((id) => id !== String(tagId))
-        : [...previous, String(tagId)],
+      previous.includes(normalizedId)
+        ? previous.filter((id) => id !== normalizedId)
+        : [...previous, normalizedId],
     );
   }
 
@@ -92,20 +99,26 @@ function DogProfileManager() {
     );
 
     completedVaccinations.forEach((record, index) => {
-      if (record.file)
+      if (record.file) {
         formData.append(`vaccination_file_${index}`, record.file);
+      }
     });
 
     const dogImage = formData.get("image");
-    if (dogImage instanceof File && !dogImage.size) formData.delete("image");
+    if (dogImage instanceof File && dogImage.size === 0) {
+      formData.delete("image");
+    }
 
     try {
       setIsSubmitting(true);
+
       const result = await dogProfileManagerPost(formData);
       setSubmitMessage(result.message || "Dog profile created successfully.");
+
       form.reset();
       setSelectedTagIds([]);
       setVaccinations([emptyVaccination()]);
+      setShowTagDefinitions(false);
     } catch (error) {
       setSubmitError(error.message || "Unable to create the dog profile.");
     } finally {
@@ -152,7 +165,7 @@ function DogProfileManager() {
             />
           </label>
 
-          <label className="dog-profile-field">
+          <label className="dog-profile-field dog-profile-field-wide">
             <span>Dog photo (JPG, PNG, or WebP; max 2 MB)</span>
             <input
               name="image"
@@ -207,15 +220,17 @@ function DogProfileManager() {
           </div>
         </fieldset>
 
-        <label className="dog-profile-field">
-          <span>Temperament notes</span>
-          <textarea name="temperament_note" maxLength="255" rows="3" />
-        </label>
+        <div className="dog-profile-notes-grid">
+          <label className="dog-profile-field">
+            <span>Temperament notes</span>
+            <textarea name="temperament_note" maxLength="255" rows="4" />
+          </label>
 
-        <label className="dog-profile-field">
-          <span>Care notes</span>
-          <textarea name="care_notes" rows="5" />
-        </label>
+          <label className="dog-profile-field">
+            <span>Care notes</span>
+            <textarea name="care_notes" rows="4" />
+          </label>
+        </div>
 
         <fieldset className="dog-profile-temperament">
           <legend>Temperament tags</legend>
@@ -228,11 +243,13 @@ function DogProfileManager() {
               Loading temperament tags…
             </p>
           )}
+
           {!isLoadingTags && tagError && (
             <p className="dog-profile-error" role="alert">
               {tagError}
             </p>
           )}
+
           {!isLoadingTags && !tagError && temperamentTags.length === 0 && (
             <p className="dog-profile-status">
               No temperament tags are available.
@@ -245,16 +262,25 @@ function DogProfileManager() {
                 className="dog-profile-tag-list"
                 aria-label="Select temperament tags"
               >
-                {temperamentTags.map((tag) => (
-                  <label className="dog-profile-tag-choice" key={tag.id}>
-                    <input
-                      type="checkbox"
-                      checked={selectedTagIds.includes(String(tag.id))}
-                      onChange={() => toggleTag(tag.id)}
-                    />
-                    <span className="dog-profile-tag">{tag.label}</span>
-                  </label>
-                ))}
+                {temperamentTags.map((tag) => {
+                  const isSelected = selectedTagIds.includes(String(tag.id));
+
+                  return (
+                    <label
+                      className={`dog-profile-tag-choice${
+                        isSelected ? " is-selected" : ""
+                      }`}
+                      key={tag.id}
+                    >
+                      <input
+                        type="checkbox"
+                        checked={isSelected}
+                        onChange={() => toggleTag(tag.id)}
+                      />
+                      <span className="dog-profile-tag">{tag.label}</span>
+                    </label>
+                  );
+                })}
               </div>
 
               <button
@@ -309,6 +335,7 @@ function DogProfileManager() {
                   placeholder="Leave blank to skip this record"
                 />
               </label>
+
               <label className="dog-profile-field">
                 <span>Expiry date</span>
                 <input
@@ -319,6 +346,7 @@ function DogProfileManager() {
                   }
                 />
               </label>
+
               <label className="dog-profile-field">
                 <span>Vaccination file (optional)</span>
                 <input
@@ -353,6 +381,7 @@ function DogProfileManager() {
             {submitError}
           </p>
         )}
+
         {submitMessage && (
           <p className="dog-profile-success" role="status">
             {submitMessage}

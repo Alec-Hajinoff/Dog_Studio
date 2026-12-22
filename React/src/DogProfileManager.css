@@ -1,38 +1,111 @@
-.dog-profile-field textarea,
-.dog-profile-field input[type="file"] {
+.dog-profile-manager {
+  width: 100%;
+  max-width: 100%;
+  padding: clamp(var(--spacing-lg), 3vw, var(--spacing-xl));
+}
+
+.dog-profile-manager .customer-panel-header {
+  margin-bottom: var(--spacing-lg);
+  padding-bottom: var(--spacing-md);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.dog-profile-manager .customer-panel-title {
+  margin: var(--spacing-xs) 0;
+  color: var(--color-text-main);
+  font-size: clamp(2rem, 3vw, 3rem);
+  line-height: 1.1;
+}
+
+.dog-profile-manager .customer-panel-subtitle {
+  max-width: 56rem;
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.dog-profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  width: 100%;
+}
+
+.dog-profile-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-md);
+}
+
+.dog-profile-field-wide {
+  grid-column: 1 / -1;
+}
+
+.dog-profile-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  color: var(--color-text-main);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.dog-profile-field input,
+.dog-profile-field textarea {
+  display: block;
   width: 100%;
   min-height: 2.75rem;
-  padding: 0.6rem 0.75rem;
+  padding: 0.7rem 0.85rem;
   border: 1px solid var(--color-border-input);
-  border-radius: var(--radius-sm);
-  background-color: var(--color-surface-card);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-card);
   color: var(--color-text-main);
   font: inherit;
+  font-weight: var(--font-weight-normal);
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    background-color var(--transition-fast);
 }
 
 .dog-profile-field textarea {
+  min-height: 7rem;
   resize: vertical;
 }
 
-.dog-profile-field textarea:focus,
-.dog-profile-field input[type="file"]:focus {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 2px;
+.dog-profile-field input:hover,
+.dog-profile-field textarea:hover {
+  border-color: var(--color-complementary);
 }
 
-.dog-profile-options {
+.dog-profile-field input:focus,
+.dog-profile-field textarea:focus {
+  border-color: var(--color-primary);
+  outline: none;
+  box-shadow: 0 0 0 3px var(--color-danger-bg);
+}
+
+.dog-profile-field input[type="file"] {
+  padding: var(--spacing-sm);
+}
+
+.dog-profile-options,
+.dog-profile-temperament {
   min-width: 0;
   margin: 0;
-  padding: var(--spacing-md);
+  padding: var(--spacing-lg);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-card);
 }
 
-.dog-profile-options legend {
-  padding: 0 var(--spacing-xs);
+.dog-profile-options legend,
+.dog-profile-temperament legend {
+  padding: 0 var(--spacing-sm);
   color: var(--color-text-main);
-  font-size: var(--font-size-lg);
-  font-weight: var(--font-weight-medium);
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
 }
 
 .dog-profile-choice-list {
@@ -41,52 +114,189 @@
   gap: var(--spacing-sm);
 }
 
-.dog-profile-choice,
-.dog-profile-tag-choice {
+.dog-profile-choice {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: var(--spacing-xs);
+  min-height: 2.75rem;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-bg);
   color: var(--color-text-main);
   font-size: var(--font-size-sm);
   cursor: pointer;
+  transition:
+    color var(--transition-fast),
+    border-color var(--transition-fast),
+    background-color var(--transition-fast),
+    box-shadow var(--transition-fast);
 }
 
-.dog-profile-tag-choice {
-  gap: var(--spacing-xs);
+.dog-profile-choice:hover {
+  border-color: var(--color-complementary);
+  background: var(--color-complementary-tint);
 }
 
-.dog-profile-tag-choice input {
+.dog-profile-choice:has(input:checked) {
+  border-color: var(--color-primary);
+  background: var(--color-danger-bg);
+  color: var(--color-primary-shade);
+  box-shadow: var(--shadow-sm);
+}
+
+.dog-profile-choice input {
+  width: 1rem;
+  height: 1rem;
+  margin: 0 var(--spacing-xs) 0 0;
   accent-color: var(--color-primary);
 }
 
-.dog-profile-vaccination {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--spacing-md);
-  padding: var(--spacing-md) 0;
+.dog-profile-tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
 }
 
-.dog-profile-vaccination + .dog-profile-vaccination {
-  border-top: 1px solid var(--color-border);
+.dog-profile-tag-choice {
+  position: relative;
+  display: inline-flex;
+  cursor: pointer;
+}
+
+.dog-profile-tag-choice input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.dog-profile-tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0.55rem 0.95rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-complementary-tint);
+  color: var(--color-complementary-shade);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.dog-profile-tag-choice:hover .dog-profile-tag {
+  border-color: var(--color-complementary);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-1px);
+}
+
+.dog-profile-tag-choice.is-selected .dog-profile-tag {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+  box-shadow: var(--shadow-sm);
+}
+
+.dog-profile-tag-choice input:focus-visible + .dog-profile-tag {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.dog-profile-help,
+.dog-profile-status {
+  margin: 0 0 var(--spacing-md);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.dog-profile-error {
+  margin: 0;
+  color: var(--color-danger);
+  font-size: var(--font-size-sm);
 }
 
 .dog-profile-success {
   margin: 0;
-  color: var(--color-success, #237a4b);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: 1px solid var(--color-complementary);
+  border-radius: var(--radius-md);
+  background: var(--color-success-bg);
+  color: var(--color-complementary-shade);
   font-size: var(--font-size-sm);
 }
 
+.dog-profile-notes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-md);
+}
+
+.dog-profile-definitions-toggle,
 .dog-profile-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   align-self: flex-start;
   min-height: 2.75rem;
-  padding: 0.65rem 1.2rem;
-  border: 0;
-  border-radius: var(--radius-pill);
-  background: var(--color-primary);
-  color: var(--color-text-inverse);
+  padding: var(--btn-padding-y) var(--btn-padding-x);
+  border: 1px solid transparent;
+  border-radius: var(--btn-radius);
   font: inherit;
+  font-size: var(--font-size-sm);
   font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
   cursor: pointer;
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.dog-profile-definitions-toggle {
+  margin-top: var(--spacing-md);
+  border-color: var(--color-complementary);
+  background: var(--btn-bg-secondary);
+  color: var(--btn-text-secondary);
+  box-shadow: var(--shadow-sm);
+}
+
+.dog-profile-definitions-toggle:hover {
+  border-color: var(--color-complementary-shade);
+  background: var(--btn-bg-secondary-hover);
+  box-shadow: var(--shadow-md);
+}
+
+.dog-profile-definitions-toggle:focus-visible,
+.dog-profile-submit:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.dog-profile-submit {
+  background: var(--btn-bg-primary);
+  color: var(--btn-text-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.dog-profile-submit:hover:not(:disabled) {
+  background: var(--btn-bg-primary-hover);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+.dog-profile-submit:active:not(:disabled) {
+  transform: translateY(1px);
 }
 
 .dog-profile-submit:disabled {
@@ -94,8 +304,38 @@
   cursor: wait;
 }
 
+.dog-profile-vaccination {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-sm);
+  padding: var(--spacing-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-bg);
+}
+
+.dog-profile-vaccination + .dog-profile-vaccination {
+  margin-top: var(--spacing-md);
+}
+
 @media (max-width: 767.98px) {
+  .dog-profile-manager {
+    padding: var(--spacing-md);
+  }
+
+  .dog-profile-form-grid,
+  .dog-profile-notes-grid,
   .dog-profile-vaccination {
     grid-template-columns: 1fr;
+  }
+
+  .dog-profile-field-wide {
+    grid-column: auto;
+  }
+
+  .dog-profile-options,
+  .dog-profile-temperament {
+    padding: var(--spacing-md);
   }
 }
